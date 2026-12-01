@@ -235,8 +235,9 @@ fn real_fs_refuses_bad_utf8_and_large_files_and_completes_paths() {
     ed.open_file(dir.path("big.txt")).unwrap();
     assert_eq!(ed.buffer(ed.current_buffer()).unwrap().len_chars(), 4096);
 
-    // The prompt starts in the file's directory and lists it.
+    // The prompt starts in the file's directory and lists it, the file opened last first
+    // (edom decision 0200).
     keys(&mut ed, "C-x C-f");
-    assert_eq!(matches(&ed), ["bad.bin", "big.txt", "sub/", ".dot"]);
+    assert_eq!(matches(&ed), ["big.txt", "bad.bin", "sub/", ".dot"]);
     keys(&mut ed, "C-g");
 }
